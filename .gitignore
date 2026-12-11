@@ -1,0 +1,9 @@
+# Build output (CMake build dir, plugin bundle, extension DLL, test renders)
+build/
+out/
+
+# IDE / editor
+.vs/
+.vscode/
+*.user
+*.suo
