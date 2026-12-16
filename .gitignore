@@ -1,6 +1,7 @@
 # Build output (CMake build dir, plugin bundle, extension DLL, test renders)
 build/
 out/
+dist/
 
 # IDE / editor
 .vs/

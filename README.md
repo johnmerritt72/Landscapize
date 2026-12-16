@@ -17,7 +17,28 @@ cmake --build build --config Release
 
 Output: `build/Landscapize.ofx.bundle/Contents/Win64/Landscapize.ofx`
 
-## Install
+## Installer for other PCs
+
+To make a single setup file you can give to anyone:
+
+```powershell
+winget install JRSoftware.InnoSetup   # once
+.\build-installer.ps1                 # builds Release, then packages it
+```
+
+Output: `dist\LandscapizeSetup-<version>.exe` (version from `LZ_VERSION_MAJOR/MINOR`
+in `src/Landscapize.cpp`; bump it before each release so upgrades replace the
+old version cleanly). On the other PC, close VEGAS and run the setup. It installs
+the effect, the extension and the script into every VEGAS Pro version it finds,
+and adds an uninstaller to *Settings › Apps*. Use `-SkipBuild` to package the
+existing build without rebuilding.
+
+The extension is compiled against the oldest VEGAS on the build PC (see the
+`VEGAS_SCRIPT_DLL` CMake cache entry), and works with that version and newer.
+The setup exe is unsigned, so Windows SmartScreen shows "Windows protected your
+PC" when it's downloaded; click *More info › Run anyway*.
+
+## Install (on the build PC)
 
 Close VEGAS Pro, then run (it asks for admin rights):
 
@@ -110,3 +131,5 @@ checks the description, and renders synthetic test frames to BMPs:
 - `extension/LandscapizeAutoFit.cs`: VEGAS application extension that auto-fits Pan/Crop for clips using the effect. It is installed to `C:\ProgramData\VEGAS Pro\Application Extensions` and logs to `%TEMP%\Landscapize_ext_log.txt`
 - `scripts/Landscapize Selected Events.cs`: VEGAS script that widens Pan/Crop and adds the effect
 - `install.ps1`: copies the bundle into the system OFX folder and the script into each VEGAS Script Menu
+- `installer/Landscapize.iss`: Inno Setup script for the setup exe
+- `build-installer.ps1`: builds the plugin and compiles the setup exe into `dist\`
